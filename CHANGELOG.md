@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/) and the project follows [Semantic Versioning](https://semver.org/)
 (public API: `craftkit.api`, `craftkit.sdk`, Gradle plugin DSL).
 
+## [0.4.1] - 2026-12-03
+
+### Fixed
+- `gradlew` and `scripts/install.sh` are now executable in the repository, so builds work on Linux and macOS.
+- New Java modules created by `craftkit create --lang java` pass `craftkit check` whatever the module name.
+  Before, google-java-format wrapped the generated code differently for longer names such as `admin-tools`.
+- The install script no longer prints Git's "detached HEAD" notice.
+
 ## [0.4.0] - 2026-12-03
 
 First public release, covering roadmap v0.1 – v0.4.

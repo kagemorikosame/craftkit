@@ -107,7 +107,7 @@ irm https://raw.githubusercontent.com/kagemorikosame/craftkit/main/scripts/insta
 **手動でインストールする場合**（スクリプトと同じ処理です）
 
 ```sh
-git clone --branch v0.4.0 https://github.com/kagemorikosame/craftkit.git
+git clone --branch v0.4.1 https://github.com/kagemorikosame/craftkit.git
 cd craftkit
 ./gradlew publishToMavenLocal :cli:installDist      # Windows では gradlew.bat ...
 # CLI は cli/build/install/craftkit/bin にできます。このフォルダーを PATH に追加してください。
@@ -116,7 +116,7 @@ cd craftkit
 インストールできたか確認します。
 
 ```sh
-craftkit --version     # CraftKit 0.4.0 (Minecraft 1.21.11)
+craftkit --version     # CraftKit 0.4.1 (Minecraft 1.21.11)
 craftkit doctor        # Java とローカル Maven リポジトリを確認します
 ```
 
@@ -149,7 +149,7 @@ pluginManagement {
 }
 plugins {
     // projects/<dir> を自動で取り込み、リポジトリを設定します
-    id("io.github.kagemorikosame.craftkit.settings") version "0.4.0"
+    id("io.github.kagemorikosame.craftkit.settings") version "0.4.1"
 }
 ```
 

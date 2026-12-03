@@ -276,7 +276,7 @@ craftkit {
 }
 
 dependencies {
-    implementation("io.github.kagemorikosame.craftkit:extension-gui:0.4.0")
+    implementation("io.github.kagemorikosame.craftkit:extension-gui:0.4.1")
     implementation("com.google.code.gson:gson:2.11.0")    // 両方の JAR に同梱
     compileOnly("net.luckperms:api:5.5")                  // 他のプラグインが提供
 }
