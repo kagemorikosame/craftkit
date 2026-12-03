@@ -6,11 +6,11 @@
 
 ```kotlin
 dependencies {
-    implementation("io.github.kagemorikosame.craftkit:extension-config:0.5.0")
-    implementation("io.github.kagemorikosame.craftkit:extension-gui:0.5.0")
-    implementation("io.github.kagemorikosame.craftkit:extension-database:0.5.0")
-    implementation("io.github.kagemorikosame.craftkit:extension-database-exposed:0.5.0")
-    implementation("io.github.kagemorikosame.craftkit:extension-permissions:0.5.0")
+    implementation("io.github.kagemorikosame.craftkit:extension-config:0.5.1")
+    implementation("io.github.kagemorikosame.craftkit:extension-gui:0.5.1")
+    implementation("io.github.kagemorikosame.craftkit:extension-database:0.5.1")
+    implementation("io.github.kagemorikosame.craftkit:extension-database-exposed:0.5.1")
+    implementation("io.github.kagemorikosame.craftkit:extension-permissions:0.5.1")
 }
 ```
 

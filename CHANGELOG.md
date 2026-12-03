@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-03
+
 ### Added
 - One-line install and scaffold, like `create-next-app`: arguments after `--` (PowerShell: script arguments)
   are passed to the CLI, e.g. `curl -fsSL .../install.sh | sh -s -- new my-server`. If the requested version

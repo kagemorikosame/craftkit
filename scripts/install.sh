@@ -7,12 +7,12 @@
 #
 #   curl -fsSL https://raw.githubusercontent.com/kagemorikosame/craftkit/main/scripts/install.sh | sh
 #   curl -fsSL https://raw.githubusercontent.com/kagemorikosame/craftkit/main/scripts/install.sh | sh -s -- new my-server
-#   CRAFTKIT_VERSION=v0.5.0 sh install.sh
+#   CRAFTKIT_VERSION=v0.5.1 sh install.sh
 #
 # If the requested version is already installed the build is skipped (CRAFTKIT_FORCE=1 rebuilds).
 set -eu
 
-VERSION="${CRAFTKIT_VERSION:-v0.5.0}"
+VERSION="${CRAFTKIT_VERSION:-v0.5.1}"
 HOME_DIR="${CRAFTKIT_HOME:-$HOME/.craftkit}"
 REPO="${CRAFTKIT_REPO:-https://github.com/kagemorikosame/craftkit.git}"
 SRC="$HOME_DIR/src"
