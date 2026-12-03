@@ -20,6 +20,10 @@ craftkit new my-server --package com.example
 cd my-server
 ```
 
+> ヒント: インストーラーを使うと、手順 1 と 2 を 1 行で実行できます。
+> 例: `curl -fsSL .../install.sh | sh -s -- new my-server --package com.example`
+> 詳しくは [1 行でインストールとワークスペース作成](../../README.ja.md#1-行でインストールとワークスペース作成) を見てください。
+
 | オプション | デフォルト | 意味 |
 | --- | --- | --- |
 | `--package` | `com.example` | ベースパッケージ。モジュール `economy` は `com.example.economy` になります |

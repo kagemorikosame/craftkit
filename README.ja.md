@@ -89,6 +89,24 @@ Gradle をインストールする必要はありません。各プロジェク�
 > **Minecraft 1.21.11 を使い続ける場合**は CraftKit **0.4.x**（JDK 21・Paper 1.21.11）を使ってください。
 > `CRAFTKIT_VERSION=v0.4.3 sh install.sh`（PowerShell では `$env:CRAFTKIT_VERSION = "v0.4.3"`）でインストールし、プラグインのバージョンは `0.4.3` を指定します。
 
+### 1 行でインストールとワークスペース作成
+
+`create-next-app` のように、1 つのコマンドで CraftKit のインストール（必要な場合のみ）と、今いるフォルダーへの新しいワークスペース作成をまとめて行えます。
+
+```sh
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/kagemorikosame/craftkit/main/scripts/install.sh | sh -s -- new my-server --package com.example
+```
+
+```powershell
+# Windows (PowerShell)
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/kagemorikosame/craftkit/main/scripts/install.ps1))) new my-server --package com.example
+```
+
+`new` 以降は [`craftkit new`](#コマンド一覧) にそのまま渡されます。`--module economy`、`--lang java`、`--accept-eula` なども指定できます。初回は CraftKit をビルドするため数分かかります。2 回目以降はインストール済みのバージョンを検出し、数秒でワークスペースを作ります。強制的に再ビルドしたい場合は `CRAFTKIT_FORCE=1` を付けてください。
+
+以下は、同じことを 1 ステップずつ行う手順です。
+
 ### 1. CraftKit をインストールする
 
 CraftKit はソースからインストールします。以下の手順で CraftKit をビルドし、**ローカル Maven リポジトリ**（`~/.m2`）に登録します。あわせて `craftkit` CLI も入ります。Maven Central と Gradle Plugin Portal での公開は今後の予定です。

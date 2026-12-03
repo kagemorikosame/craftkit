@@ -89,6 +89,24 @@ You do not need to install Gradle. Every project includes the Gradle Wrapper.
 > **Still on Minecraft 1.21.11?** Use CraftKit **0.4.x** (JDK 21, Paper 1.21.11):
 > `CRAFTKIT_VERSION=v0.4.3 sh install.sh` (PowerShell: `$env:CRAFTKIT_VERSION = "v0.4.3"`) and plugin version `0.4.3`.
 
+### One line: install and create a workspace
+
+Like `create-next-app`, a single command installs CraftKit (if needed) and creates a new workspace in the current folder:
+
+```sh
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/kagemorikosame/craftkit/main/scripts/install.sh | sh -s -- new my-server --package com.example
+```
+
+```powershell
+# Windows (PowerShell)
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/kagemorikosame/craftkit/main/scripts/install.ps1))) new my-server --package com.example
+```
+
+Everything after `new` is passed to [`craftkit new`](#commands), for example `--module economy`, `--lang java` or `--accept-eula`. The first run builds CraftKit, which takes a few minutes. Later runs find the installed version and create the workspace in seconds. Set `CRAFTKIT_FORCE=1` to rebuild anyway.
+
+The steps below do the same thing one at a time.
+
 ### 1. Install CraftKit
 
 CraftKit is installed from source. The steps below build it and put it in your **local Maven repository** (`~/.m2`), together with the `craftkit` CLI. Publishing to Maven Central and the Gradle Plugin Portal is on the roadmap.

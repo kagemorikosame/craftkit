@@ -20,6 +20,10 @@ craftkit new my-server --package com.example
 cd my-server
 ```
 
+> Tip: the installer can do steps 1 and 2 in one line, for example
+> `curl -fsSL .../install.sh | sh -s -- new my-server --package com.example`.
+> See [One line: install and create a workspace](../../README.md#one-line-install-and-create-a-workspace).
+
 | Option | Default | Meaning |
 | --- | --- | --- |
 | `--package` | `com.example` | Base package. A module `economy` becomes `com.example.economy` |

@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/) and the project follows [Semantic Versioning](https://semver.org/)
 (public API: `craftkit.api`, `craftkit.sdk`, Gradle plugin DSL).
 
+## [Unreleased]
+
+### Added
+- One-line install and scaffold, like `create-next-app`: arguments after `--` (PowerShell: script arguments)
+  are passed to the CLI, e.g. `curl -fsSL .../install.sh | sh -s -- new my-server`. If the requested version
+  is already installed the build is skipped (`CRAFTKIT_FORCE=1` rebuilds), so later runs take seconds.
+
+### Fixed
+- The install scripts check the JDK that Gradle and the CLI actually use (`JAVA_HOME` first, then `java` on
+  `PATH`) and report which one they found.
+- `install.ps1` no longer fails on Windows PowerShell 5.1 when `java -version` writes to stderr.
+- `craftkit new` only asks about the EULA on an interactive terminal. On JDK 22+ `System.console()` is
+  non-null even when input is redirected.
+- `craftkit new` prints a normalized workspace path (no `.\` segment).
+
 ## [0.5.0] - 2026-12-03
 
 Minecraft 26.x support. **Breaking:** CraftKit now requires JDK 25 and targets Paper 26.3. Projects that stay on

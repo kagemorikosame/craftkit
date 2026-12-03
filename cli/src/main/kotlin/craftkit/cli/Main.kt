@@ -84,7 +84,7 @@ class NewCommand : CraftKitSubcommand("new") {
     private val directory by option("--dir", help = "Parent directory").file(canBeFile = false).default(File("."))
 
     override fun execute() {
-        val target = File(directory, name).absoluteFile
+        val target = File(directory, name).absoluteFile.normalize()
         if (target.exists() && target.listFiles().orEmpty().isNotEmpty()) throw CliError("$target already exists and is not empty")
         Names.validatePackage(packageName)
         val eula = acceptEula || askEula()
@@ -112,7 +112,8 @@ class NewCommand : CraftKitSubcommand("new") {
     }
 
     private fun askEula(): Boolean {
-        if (System.console() == null) return false
+        // Since JDK 22 System.console() is non-null even when stdin is redirected; only prompt on a terminal.
+        if (System.console()?.isTerminal != true) return false
         echo("The development server needs the Minecraft EULA accepted: https://aka.ms/MinecraftEULA")
         print("Do you accept the Minecraft EULA? [y/N] ")
         return readlnOrNull()?.trim()?.lowercase() in setOf("y", "yes")
