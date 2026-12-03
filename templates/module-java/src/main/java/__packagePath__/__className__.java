@@ -7,12 +7,14 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.event.player.PlayerJoinEvent;
 
-/** {{name}} module written in plain Java against the CraftKit API. */
+/** Module written in plain Java against the CraftKit API. */
 public final class {{className}} implements Module {
+  private static final String ID = "{{id}}";
+  private static final String NAME = "{{name}}";
 
   @Override
   public void enable(ModuleContext context) {
-    context.logger().info("{{name}} enabled (" + context.mode() + ")");
+    context.logger().info(NAME + " enabled (" + context.mode() + ")");
 
     context
         .events()
@@ -31,10 +33,10 @@ public final class {{className}} implements Module {
         .commands()
         .register(
             CommandSpec.builder(
-                    "{{id}}",
+                    ID,
                     invocation ->
-                        invocation.sender().sendMessage(Component.text("Hello from {{name}}!")))
-                .description("{{name}} command")
+                        invocation.sender().sendMessage(Component.text("Hello from " + NAME + "!")))
+                .description(NAME + " command")
                 .build());
 
     context.scheduler().runTimer(0, 20L * 60, () -> context.logger().fine("one minute passed"));
@@ -42,6 +44,6 @@ public final class {{className}} implements Module {
 
   @Override
   public void disable(ModuleContext context) {
-    context.logger().info("{{name}} disabled");
+    context.logger().info(NAME + " disabled");
   }
 }

@@ -23,9 +23,8 @@ class {{className}}Test {
 
   @Test
   void joinCounterSurvivesReload() {
-    ModuleContext context =
-        harness.load(
-            new {{className}}(), ModuleTestHarness.describe(new {{className}}(), "{{id}}"));
+    // The descriptor is read from the generated craftkit.yml on the test classpath.
+    ModuleContext context = harness.load(new {{className}}());
     harness.player("alice");
     assertEquals(1, context.state().getInt("joins", 0));
 
