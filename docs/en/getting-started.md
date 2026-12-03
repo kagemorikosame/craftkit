@@ -37,9 +37,9 @@ craftkit dev        # same as ./gradlew craftDev
 
 1. It builds every module and copies it to `server/plugins/CraftKit/modules/`.
 2. It starts a second Gradle process, `craftDeployAll --continuous`, which watches your sources.
-3. It starts Paper 1.21.11 with **CraftKit-DevHost**. The console stays interactive.
+3. It starts Paper 26.3 with **CraftKit-DevHost**. The console stays interactive.
 
-Connect to `localhost:25565` in Minecraft 1.21.11. The server runs in online mode by default. You can edit `server/server.properties` as usual.
+Connect to `localhost:25565` in Minecraft 26.3. The server runs in online mode by default. You can edit `server/server.properties` as usual.
 
 ## 4. Edit and hot reload
 
@@ -97,7 +97,7 @@ craftkit build
 ls dist/      # Hello.jar  Economy.jar  AdminTools.jar
 ```
 
-Each JAR is an ordinary Paper plugin. CraftKit's runtime and Kotlin are bundled inside it, with their packages relocated. Copy the JAR to any Paper 1.21 server; that server does not need CraftKit.
+Each JAR is an ordinary Paper plugin. CraftKit's runtime and Kotlin are bundled inside it, with their packages relocated. Copy the JAR to any Paper 26.3 server; that server does not need CraftKit.
 
 To confirm the JARs work without DevHost:
 

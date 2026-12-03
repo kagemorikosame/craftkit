@@ -3,9 +3,9 @@
 **English** | [日本語](README.ja.md)
 
 [![CI](https://github.com/kagemorikosame/craftkit/actions/workflows/ci.yml/badge.svg)](https://github.com/kagemorikosame/craftkit/actions/workflows/ci.yml)
-![Paper](https://img.shields.io/badge/Paper-1.21.11-blue)
+![Paper](https://img.shields.io/badge/Paper-26.3-blue)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.5-purple)
-![JDK](https://img.shields.io/badge/JDK-21-orange)
+![JDK](https://img.shields.io/badge/JDK-25-orange)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > **The simplicity of Skript × the developer experience of Next.js × the power of Paper plugins.**
@@ -79,12 +79,15 @@ class ExampleModule : CraftModule({
 
 ### Requirements
 
-- **JDK 21 or newer.** Check with `java -version`. [Temurin](https://adoptium.net/) is a good choice.
+- **JDK 25 or newer.** Check with `java -version`. [Temurin](https://adoptium.net/) is a good choice.
 - **Git**
 - Internet access on the first build, so Gradle and Paper can be downloaded.
-- The development server is Paper **1.21.11**. It is downloaded automatically.
+- The development server is Paper **26.3**. It is downloaded automatically.
 
 You do not need to install Gradle. Every project includes the Gradle Wrapper.
+
+> **Still on Minecraft 1.21.11?** Use CraftKit **0.4.x** (JDK 21, Paper 1.21.11):
+> `CRAFTKIT_VERSION=v0.4.3 sh install.sh` (PowerShell: `$env:CRAFTKIT_VERSION = "v0.4.3"`) and plugin version `0.4.3`.
 
 ### 1. Install CraftKit
 
@@ -107,7 +110,7 @@ irm https://raw.githubusercontent.com/kagemorikosame/craftkit/main/scripts/insta
 **Manual installation** (does the same as the scripts)
 
 ```sh
-git clone --branch v0.4.3 https://github.com/kagemorikosame/craftkit.git
+git clone --branch v0.5.0 https://github.com/kagemorikosame/craftkit.git
 cd craftkit
 ./gradlew publishToMavenLocal :cli:installDist      # Windows: gradlew.bat ...
 # The CLI is now in cli/build/install/craftkit/bin. Add that folder to PATH.
@@ -116,7 +119,7 @@ cd craftkit
 Check the installation:
 
 ```sh
-craftkit --version     # CraftKit 0.4.3 (Minecraft 1.21.11)
+craftkit --version     # CraftKit 0.5.0 (Minecraft 26.3)
 craftkit doctor        # checks Java and the local Maven repository
 ```
 
@@ -149,7 +152,7 @@ pluginManagement {
 }
 plugins {
     // includes projects/<dir> automatically and sets up the repositories
-    id("io.github.kagemorikosame.craftkit.settings") version "0.4.3"
+    id("io.github.kagemorikosame.craftkit.settings") version "0.5.0"
 }
 ```
 
@@ -176,7 +179,7 @@ craftkit check                           # lint + format check + tests
 craftkit build                           # dist/Economy.jar, dist/AdminTools.jar
 ```
 
-Copy a JAR from `dist/` into the `plugins/` folder of any Paper 1.21 server.
+Copy a JAR from `dist/` into the `plugins/` folder of any Paper 26.3 server.
 
 Inside the game or the server console, `/craftkit` (alias `/ck`) manages the modules in development:
 

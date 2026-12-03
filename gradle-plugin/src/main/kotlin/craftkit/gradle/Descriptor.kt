@@ -97,7 +97,7 @@ data class Descriptor(
                 name = root["name"]?.toString() ?: id,
                 version = root["version"]?.toString(),
                 main = main,
-                apiVersion = root["api-version"]?.toString() ?: "1.21",
+                apiVersion = root["api-version"]?.toString() ?: "26.3",
                 description = root["description"]?.toString(),
                 authors = strings(root["authors"]).ifEmpty { strings(root["author"]) },
                 website = root["website"]?.toString(),

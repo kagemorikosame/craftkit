@@ -66,7 +66,7 @@ ModuleClassLoader(economy, gen n)
 | State | JSON-only values handed to the next generation |
 | Class loader | closed; weak reference tracked for leak detection |
 
-Verified behaviour, from automated tests and real Paper 1.21.11 runs:
+Verified behaviour, from automated tests and real Paper 26.3 runs:
 
 - 100 consecutive reloads leave exactly one listener and one task. Every retired class loader is garbage collected.
 - A failing `onEnable` rolls back to the previous generation.

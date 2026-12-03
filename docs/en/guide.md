@@ -36,7 +36,7 @@ id: economy                 # unique, lower-case: [a-z0-9][a-z0-9_-]*
 name: Economy               # plugin name in the distributed JAR (default: id)
 version: 1.0.0              # default: Gradle project version
 main: com.example.economy.EconomyModule
-api-version: "1.21"
+api-version: "26.3"
 description: Simple economy
 authors: [you]
 website: https://example.com
@@ -269,14 +269,14 @@ For a real-server check, run `craftkit smoke` (`craftSmokeTest`).
 plugins { id("io.github.kagemorikosame.craftkit") }
 
 craftkit {
-    paperVersion.set("1.21.11-R0.1-SNAPSHOT")   // Paper API to compile against
+    paperVersion.set("26.3.build.200-stable")   // Paper API to compile against
     relocate("com.zaxxer.hikari")               // extra packages to relocate in the standalone JAR
     relocateKotlin.set(true)                    // relocate kotlin/kotlinx (default)
     relocationPrefix.set("com.example.economy.shaded")   // default: <main package>.shaded
 }
 
 dependencies {
-    implementation("io.github.kagemorikosame.craftkit:extension-gui:0.4.3")
+    implementation("io.github.kagemorikosame.craftkit:extension-gui:0.5.0")
     implementation("com.google.code.gson:gson:2.11.0")    // bundled into both JARs
     compileOnly("net.luckperms:api:5.5")                  // provided by another plugin
 }
@@ -285,7 +285,7 @@ dependencies {
 ```kotlin
 // build.gradle.kts (root)
 craftkitWorkspace {
-    minecraftVersion.set("1.21.11")
+    minecraftVersion.set("26.3")
     acceptEula.set(true)
     jvmArgs.set(listOf("-Xmx4G"))
     watch.set(true)               // start the continuous build with craftDev

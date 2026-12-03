@@ -3,7 +3,7 @@ plugins {
 }
 
 dependencies {
-    implementation("io.github.kagemorikosame.craftkit:extension-gui:0.4.3")
-    implementation("io.github.kagemorikosame.craftkit:extension-config:0.4.3")
-    implementation("io.github.kagemorikosame.craftkit:extension-permissions:0.4.3")
+    implementation("io.github.kagemorikosame.craftkit:extension-gui:0.5.0")
+    implementation("io.github.kagemorikosame.craftkit:extension-config:0.5.0")
+    implementation("io.github.kagemorikosame.craftkit:extension-permissions:0.5.0")
 }

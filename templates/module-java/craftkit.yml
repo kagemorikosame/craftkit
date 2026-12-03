@@ -2,7 +2,7 @@ id: {{id}}
 name: {{name}}
 version: 1.0.0
 main: {{package}}.{{className}}
-api-version: "1.21"
+api-version: "26.3"
 description: "{{name}} module"
 dependencies:
   required: []        # Paper plugins that must be installed (plugin.yml depend)

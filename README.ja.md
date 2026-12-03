@@ -3,9 +3,9 @@
 [English](README.md) | **日本語**
 
 [![CI](https://github.com/kagemorikosame/craftkit/actions/workflows/ci.yml/badge.svg)](https://github.com/kagemorikosame/craftkit/actions/workflows/ci.yml)
-![Paper](https://img.shields.io/badge/Paper-1.21.11-blue)
+![Paper](https://img.shields.io/badge/Paper-26.3-blue)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.5-purple)
-![JDK](https://img.shields.io/badge/JDK-21-orange)
+![JDK](https://img.shields.io/badge/JDK-25-orange)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > **Skript の手軽さ × Next.js の開発体験 × Paper プラグインの拡張性**
@@ -79,12 +79,15 @@ class ExampleModule : CraftModule({
 
 ### 必要なもの
 
-- **JDK 21 以上**（`java -version` で確認できます。[Temurin](https://adoptium.net/) がおすすめです）
+- **JDK 25 以上**（`java -version` で確認できます。[Temurin](https://adoptium.net/) がおすすめです）
 - **Git**
 - 初回ビルド時のインターネット接続（Gradle と Paper をダウンロードします）
-- 開発サーバーは Paper **1.21.11** で、自動でダウンロードされます
+- 開発サーバーは Paper **26.3** で、自動でダウンロードされます
 
 Gradle をインストールする必要はありません。各プロジェクトに Gradle Wrapper が入っています。
+
+> **Minecraft 1.21.11 を使い続ける場合**は CraftKit **0.4.x**（JDK 21・Paper 1.21.11）を使ってください。
+> `CRAFTKIT_VERSION=v0.4.3 sh install.sh`（PowerShell では `$env:CRAFTKIT_VERSION = "v0.4.3"`）でインストールし、プラグインのバージョンは `0.4.3` を指定します。
 
 ### 1. CraftKit をインストールする
 
@@ -107,7 +110,7 @@ irm https://raw.githubusercontent.com/kagemorikosame/craftkit/main/scripts/insta
 **手動でインストールする場合**（スクリプトと同じ処理です）
 
 ```sh
-git clone --branch v0.4.3 https://github.com/kagemorikosame/craftkit.git
+git clone --branch v0.5.0 https://github.com/kagemorikosame/craftkit.git
 cd craftkit
 ./gradlew publishToMavenLocal :cli:installDist      # Windows では gradlew.bat ...
 # CLI は cli/build/install/craftkit/bin にできます。このフォルダーを PATH に追加してください。
@@ -116,7 +119,7 @@ cd craftkit
 インストールできたか確認します。
 
 ```sh
-craftkit --version     # CraftKit 0.4.3 (Minecraft 1.21.11)
+craftkit --version     # CraftKit 0.5.0 (Minecraft 26.3)
 craftkit doctor        # Java とローカル Maven リポジトリを確認します
 ```
 
@@ -149,7 +152,7 @@ pluginManagement {
 }
 plugins {
     // projects/<dir> を自動で取り込み、リポジトリを設定します
-    id("io.github.kagemorikosame.craftkit.settings") version "0.4.3"
+    id("io.github.kagemorikosame.craftkit.settings") version "0.5.0"
 }
 ```
 
@@ -176,7 +179,7 @@ craftkit check                           # Lint + フォーマット確認 + テ
 craftkit build                           # dist/Economy.jar と dist/AdminTools.jar を出力
 ```
 
-`dist/` の JAR は、どの Paper 1.21 サーバーでも `plugins/` に入れるだけで動きます。
+`dist/` の JAR は、どの Paper 26.3 サーバーでも `plugins/` に入れるだけで動きます。
 
 開発中は、ゲーム内やサーバーコンソールで `/craftkit`（別名 `/ck`）を使ってモジュールを管理できます。
 

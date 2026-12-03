@@ -240,7 +240,7 @@ class DoctorCommand : CraftKitSubcommand("doctor") {
     override fun execute() {
         val javaVersion = Runtime.version().feature()
         echo("CraftKit CLI     ${Templates.craftkitVersion}")
-        echo("Java             ${System.getProperty("java.version")} ${if (javaVersion >= 21) "OK" else "NG (21+ required)"}")
+        echo("Java             ${System.getProperty("java.version")} ${if (javaVersion >= 25) "OK" else "NG (25+ required)"}")
         val m2 =
             File(
                 System.getProperty("user.home"),
@@ -250,6 +250,6 @@ class DoctorCommand : CraftKitSubcommand("doctor") {
         val workspace = runCatching { Workspace.find() }.getOrNull()
         echo("Workspace        ${workspace?.root ?: "(not inside a workspace)"}")
         workspace?.let { echo("Modules          ${it.modules().keys.joinToString().ifEmpty { "-" }}") }
-        if (javaVersion < 21) throw ProgramResult(1)
+        if (javaVersion < 25) throw ProgramResult(1)
     }
 }

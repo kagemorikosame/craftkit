@@ -1,7 +1,7 @@
 name: CraftKit
 version: '${version}'
 main: craftkit.devhost.CraftKitDevHostPlugin
-api-version: '1.21'
+api-version: '26.3'
 description: CraftKit development host - loads and hot reloads CraftKit modules.
 website: https://github.com/kagemorikosame/craftkit
 load: POSTWORLD

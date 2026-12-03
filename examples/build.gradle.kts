@@ -3,7 +3,7 @@ plugins {
 }
 
 craftkitWorkspace {
-    minecraftVersion.set("1.21.11")
+    minecraftVersion.set("26.3")
     // The dev server requires accepting the Minecraft EULA: https://aka.ms/MinecraftEULA
     // Pass -PcraftkitAcceptEula=true or set this to true after reading it.
     acceptEula.set(false)

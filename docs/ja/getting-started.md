@@ -37,9 +37,9 @@ craftkit dev        # ./gradlew craftDev と同じ
 
 1. すべてのモジュールをビルドし、`server/plugins/CraftKit/modules/` にコピーします。
 2. ソースを監視する 2 つ目の Gradle プロセス `craftDeployAll --continuous` を起動します。
-3. **CraftKit-DevHost** を入れた Paper 1.21.11 を起動します。コンソールはそのまま操作できます。
+3. **CraftKit-DevHost** を入れた Paper 26.3 を起動します。コンソールはそのまま操作できます。
 
-Minecraft 1.21.11 で `localhost:25565` に接続してください。サーバーはデフォルトでオンラインモードで動きます。`server/server.properties` はいつもどおり編集できます。
+Minecraft 26.3 で `localhost:25565` に接続してください。サーバーはデフォルトでオンラインモードで動きます。`server/server.properties` はいつもどおり編集できます。
 
 ## 4. 編集してホットリロードする
 
@@ -97,7 +97,7 @@ craftkit build
 ls dist/      # Hello.jar  Economy.jar  AdminTools.jar
 ```
 
-どの JAR も普通の Paper プラグインです。CraftKit のランタイムと Kotlin は、パッケージ名を変えて（リロケーションして）JAR の中に同梱されています。JAR は任意の Paper 1.21 サーバーにコピーするだけで使え、そのサーバーに CraftKit は必要ありません。
+どの JAR も普通の Paper プラグインです。CraftKit のランタイムと Kotlin は、パッケージ名を変えて（リロケーションして）JAR の中に同梱されています。JAR は任意の Paper 26.3 サーバーにコピーするだけで使え、そのサーバーに CraftKit は必要ありません。
 
 DevHost なしで JAR が動くことを確認するには、次のコマンドを実行します。
 

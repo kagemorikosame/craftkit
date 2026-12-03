@@ -2,7 +2,7 @@ id: hello-java
 name: HelloJava
 version: 1.0.0
 main: com.example.hello.HelloJavaModule
-api-version: "1.21"
+api-version: "26.3"
 description: Module written in plain Java against the CraftKit API.
 dependencies:
   modules:

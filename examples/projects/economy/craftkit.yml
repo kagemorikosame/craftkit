@@ -2,7 +2,7 @@ id: economy
 name: Economy
 version: 1.0.0
 main: com.example.economy.EconomyModule
-api-version: "1.21"
+api-version: "26.3"
 description: Simple economy that exposes EconomyService to other modules/plugins.
 authors: [CraftKit]
 dependencies:

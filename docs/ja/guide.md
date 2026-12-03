@@ -36,7 +36,7 @@ id: economy                 # 一意・小文字: [a-z0-9][a-z0-9_-]*
 name: Economy               # 配布用 JAR でのプラグイン名 (デフォルト: id)
 version: 1.0.0              # デフォルト: Gradle プロジェクトのバージョン
 main: com.example.economy.EconomyModule
-api-version: "1.21"
+api-version: "26.3"
 description: Simple economy
 authors: [you]
 website: https://example.com
@@ -269,14 +269,14 @@ class EconomyModuleTest {
 plugins { id("io.github.kagemorikosame.craftkit") }
 
 craftkit {
-    paperVersion.set("1.21.11-R0.1-SNAPSHOT")   // コンパイルに使う Paper API
+    paperVersion.set("26.3.build.200-stable")   // コンパイルに使う Paper API
     relocate("com.zaxxer.hikari")               // 単体 JAR で追加でリロケーションするパッケージ
     relocateKotlin.set(true)                    // kotlin/kotlinx をリロケーション (デフォルト)
     relocationPrefix.set("com.example.economy.shaded")   // デフォルト: <main パッケージ>.shaded
 }
 
 dependencies {
-    implementation("io.github.kagemorikosame.craftkit:extension-gui:0.4.3")
+    implementation("io.github.kagemorikosame.craftkit:extension-gui:0.5.0")
     implementation("com.google.code.gson:gson:2.11.0")    // 両方の JAR に同梱
     compileOnly("net.luckperms:api:5.5")                  // 他のプラグインが提供
 }
@@ -285,7 +285,7 @@ dependencies {
 ```kotlin
 // build.gradle.kts (ルート)
 craftkitWorkspace {
-    minecraftVersion.set("1.21.11")
+    minecraftVersion.set("26.3")
     acceptEula.set(true)
     jvmArgs.set(listOf("-Xmx4G"))
     watch.set(true)               // craftDev で継続ビルドを開始

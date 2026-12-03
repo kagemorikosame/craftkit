@@ -6,7 +6,7 @@ Thanks for your interest! Bug reports, ideas and pull requests are welcome.
 
 ## Development setup
 
-Requirements: JDK 21+, Git. Gradle is provided by the wrapper.
+Requirements: JDK 25+, Git. Gradle is provided by the wrapper.
 
 ```sh
 ./gradlew build                      # compile, tests, detekt, Spotless, Checkstyle, SpotBugs
@@ -33,7 +33,7 @@ cd examples && ../gradlew craftBuildAll
 
 ### 開発環境
 
-JDK 21 以上と Git が必要です。Gradle は Wrapper に含まれています。
+JDK 25 以上と Git が必要です。Gradle は Wrapper に含まれています。
 
 ```sh
 ./gradlew build              # コンパイル・テスト・detekt・Spotless・Checkstyle・SpotBugs

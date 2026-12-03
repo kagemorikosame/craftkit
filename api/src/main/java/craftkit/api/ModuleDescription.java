@@ -47,7 +47,7 @@ public record ModuleDescription(
     }
     name = name == null || name.isBlank() ? id : name;
     version = version == null ? "0.0.0" : version;
-    apiVersion = apiVersion == null ? "1.21" : apiVersion;
+    apiVersion = apiVersion == null ? "26.3" : apiVersion;
     description = description == null ? "" : description;
     authors = authors == null ? List.of() : List.copyOf(authors);
     website = website == null ? "" : website;

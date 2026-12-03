@@ -13,7 +13,7 @@ class TemplatesTest {
             Templates.render(
                 "workspace",
                 dir,
-                mapOf("workspaceName" to "demo", "craftkitVersion" to "1.0", "minecraftVersion" to "1.21.11", "acceptEula" to "false"),
+                mapOf("workspaceName" to "demo", "craftkitVersion" to "1.0", "minecraftVersion" to "26.3", "acceptEula" to "false"),
             )
             Templates.copyWrapper(dir)
             val module = dir.resolve("projects/shop")

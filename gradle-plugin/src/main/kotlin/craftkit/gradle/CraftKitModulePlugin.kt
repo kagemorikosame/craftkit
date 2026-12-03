@@ -62,15 +62,15 @@ class CraftKitModulePlugin : Plugin<Project> {
 
     private fun configureCompilers(project: Project) {
         project.extensions.configure(JavaPluginExtension::class.java) {
-            sourceCompatibility = JavaVersion.VERSION_21
-            targetCompatibility = JavaVersion.VERSION_21
+            sourceCompatibility = JavaVersion.VERSION_25
+            targetCompatibility = JavaVersion.VERSION_25
         }
         project.tasks.withType(JavaCompile::class.java).configureEach {
-            options.release.set(21)
+            options.release.set(25)
             options.encoding = "UTF-8"
         }
         project.extensions.configure(KotlinJvmProjectExtension::class.java) {
-            compilerOptions.jvmTarget.set(JvmTarget.JVM_21)
+            compilerOptions.jvmTarget.set(JvmTarget.JVM_25)
         }
         project.tasks.withType(Test::class.java).configureEach { useJUnitPlatform() }
     }

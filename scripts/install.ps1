@@ -3,16 +3,24 @@
 # and copies the `craftkit` CLI to %USERPROFILE%\.craftkit\cli.
 #
 #   irm https://raw.githubusercontent.com/kagemorikosame/craftkit/main/scripts/install.ps1 | iex
-#   $env:CRAFTKIT_VERSION = "v0.4.3"; .\install.ps1
+#   $env:CRAFTKIT_VERSION = "v0.5.0"; .\install.ps1
 $ErrorActionPreference = "Stop"
 
-$Version = if ($env:CRAFTKIT_VERSION) { $env:CRAFTKIT_VERSION } else { "v0.4.3" }
+$Version = if ($env:CRAFTKIT_VERSION) { $env:CRAFTKIT_VERSION } else { "v0.5.0" }
 $HomeDir = if ($env:CRAFTKIT_HOME) { $env:CRAFTKIT_HOME } else { Join-Path $env:USERPROFILE ".craftkit" }
 $Repo = if ($env:CRAFTKIT_REPO) { $env:CRAFTKIT_REPO } else { "https://github.com/kagemorikosame/craftkit.git" }
 $Src = Join-Path $HomeDir "src"
 
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw "git is required" }
-if (-not (Get-Command java -ErrorAction SilentlyContinue)) { throw "JDK 21+ is required (java not found)" }
+# CraftKit 0.4.x targets Minecraft 1.21.11 / JDK 21; 0.5+ targets Minecraft 26.x / JDK 25.
+$JavaRequired = if ($Version -match '^v?0\.4\.') { 21 } else { 25 }
+if (-not (Get-Command java -ErrorAction SilentlyContinue)) { throw "JDK $JavaRequired+ is required (java not found)" }
+$JavaSpec = (& java -XshowSettings:properties -version 2>&1 | Out-String) -split "`n" |
+    Where-Object { $_ -match 'java\.specification\.version = (\d+)' } | ForEach-Object { [int]$Matches[1] } |
+    Select-Object -First 1
+if ($JavaSpec -and $JavaSpec -lt $JavaRequired) {
+    throw "CraftKit $Version requires JDK $JavaRequired+ (found $JavaSpec)"
+}
 
 New-Item -ItemType Directory -Force -Path $HomeDir | Out-Null
 if (Test-Path (Join-Path $Src ".git")) {

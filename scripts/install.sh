@@ -4,19 +4,21 @@
 # and copies the `craftkit` CLI to $CRAFTKIT_HOME/cli (default ~/.craftkit/cli).
 #
 #   curl -fsSL https://raw.githubusercontent.com/kagemorikosame/craftkit/main/scripts/install.sh | sh
-#   CRAFTKIT_VERSION=v0.4.3 sh install.sh
+#   CRAFTKIT_VERSION=v0.5.0 sh install.sh
 set -eu
 
-VERSION="${CRAFTKIT_VERSION:-v0.4.3}"
+VERSION="${CRAFTKIT_VERSION:-v0.5.0}"
 HOME_DIR="${CRAFTKIT_HOME:-$HOME/.craftkit}"
 REPO="${CRAFTKIT_REPO:-https://github.com/kagemorikosame/craftkit.git}"
 SRC="$HOME_DIR/src"
 
 command -v git >/dev/null 2>&1 || { echo "error: git is required" >&2; exit 1; }
-command -v java >/dev/null 2>&1 || { echo "error: JDK 21+ is required (java not found)" >&2; exit 1; }
+# CraftKit 0.4.x targets Minecraft 1.21.11 / JDK 21; 0.5+ targets Minecraft 26.x / JDK 25.
+case "$VERSION" in v0.4.*|0.4.*) JAVA_REQUIRED=21 ;; *) JAVA_REQUIRED=25 ;; esac
+command -v java >/dev/null 2>&1 || { echo "error: JDK $JAVA_REQUIRED+ is required (java not found)" >&2; exit 1; }
 JAVA_MAJOR=$(java -XshowSettings:properties -version 2>&1 | sed -n 's/^ *java.specification.version = //p')
-if [ "${JAVA_MAJOR%%.*}" -lt 21 ] 2>/dev/null; then
-  echo "error: JDK 21+ is required (found $JAVA_MAJOR)" >&2; exit 1
+if [ "${JAVA_MAJOR%%.*}" -lt "$JAVA_REQUIRED" ] 2>/dev/null; then
+  echo "error: CraftKit $VERSION requires JDK $JAVA_REQUIRED+ (found $JAVA_MAJOR)" >&2; exit 1
 fi
 
 mkdir -p "$HOME_DIR"

@@ -12,6 +12,8 @@ dependencies {
 application {
     mainClass.set("craftkit.cli.MainKt")
     applicationName = "craftkit"
+    // Mordant loads JNA for terminal features; JDK 24+ warns unless native access is granted.
+    applicationDefaultJvmArgs = listOf("--enable-native-access=ALL-UNNAMED")
 }
 
 // Bundle templates/ and the Gradle wrapper so `craftkit new` works offline.

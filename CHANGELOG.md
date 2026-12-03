@@ -4,6 +4,22 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/) and the project follows [Semantic Versioning](https://semver.org/)
 (public API: `craftkit.api`, `craftkit.sdk`, Gradle plugin DSL).
 
+## [0.5.0] - 2026-12-03
+
+Minecraft 26.x support. **Breaking:** CraftKit now requires JDK 25 and targets Paper 26.3. Projects that stay on
+Minecraft 1.21.11 should keep using CraftKit 0.4.x (`CRAFTKIT_VERSION=v0.4.3`).
+
+### Changed
+- Paper API `26.3.build.200-stable` (was `1.21.11-R0.1-SNAPSHOT`); the dev server and `craftSmokeTest` run
+  Paper 26.3. The build matches MockBukkit, and plugins compiled against it run on newer 26.3 builds.
+- MockBukkit `mockbukkit-v26.3:4.130.0` (was `mockbukkit-v1.21:4.116.3`).
+- JDK 25 is required (was 21). All modules, generated projects and CI compile for Java 25.
+- Default `api-version` for new modules and `craftkit.yml` files without one is `26.3` (was `1.21`).
+- The install scripts check for the JDK the selected version needs: 21 for 0.4.x, 25 for 0.5+.
+
+### Fixed
+- The `craftkit` CLI no longer prints JNA "restricted method" warnings on JDK 24+.
+
 ## [0.4.3] - 2026-12-03
 
 ### Changed
