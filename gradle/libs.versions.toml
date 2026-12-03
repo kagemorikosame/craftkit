@@ -1,5 +1,5 @@
 [versions]
-craftkit = "0.4.1"
+craftkit = "0.4.2"
 kotlin = "2.4.21"
 coroutines = "1.11.0"
 serialization = "1.13.0"

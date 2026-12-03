@@ -3,10 +3,10 @@
 # and copies the `craftkit` CLI to %USERPROFILE%\.craftkit\cli.
 #
 #   irm https://raw.githubusercontent.com/kagemorikosame/craftkit/main/scripts/install.ps1 | iex
-#   $env:CRAFTKIT_VERSION = "v0.4.1"; .\install.ps1
+#   $env:CRAFTKIT_VERSION = "v0.4.2"; .\install.ps1
 $ErrorActionPreference = "Stop"
 
-$Version = if ($env:CRAFTKIT_VERSION) { $env:CRAFTKIT_VERSION } else { "v0.4.1" }
+$Version = if ($env:CRAFTKIT_VERSION) { $env:CRAFTKIT_VERSION } else { "v0.4.2" }
 $HomeDir = if ($env:CRAFTKIT_HOME) { $env:CRAFTKIT_HOME } else { Join-Path $env:USERPROFILE ".craftkit" }
 $Repo = if ($env:CRAFTKIT_REPO) { $env:CRAFTKIT_REPO } else { "https://github.com/kagemorikosame/craftkit.git" }
 $Src = Join-Path $HomeDir "src"

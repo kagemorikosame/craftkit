@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/) and the project follows [Semantic Versioning](https://semver.org/)
 (public API: `craftkit.api`, `craftkit.sdk`, Gradle plugin DSL).
 
+## [0.4.2] - 2026-12-03
+
+### Changed
+- GitHub Actions updated to the latest stable majors: `actions/checkout@v7`, `actions/setup-java@v6`,
+  `gradle/actions/setup-gradle@v6` and `actions/upload-artifact@v7`. This applies to CraftKit's own workflows
+  and to the CI workflow that `craftkit new` generates. All of them run on Node.js 24.
+
 ## [0.4.1] - 2026-12-03
 
 ### Fixed

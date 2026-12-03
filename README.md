@@ -107,7 +107,7 @@ irm https://raw.githubusercontent.com/kagemorikosame/craftkit/main/scripts/insta
 **Manual installation** (does the same as the scripts)
 
 ```sh
-git clone --branch v0.4.1 https://github.com/kagemorikosame/craftkit.git
+git clone --branch v0.4.2 https://github.com/kagemorikosame/craftkit.git
 cd craftkit
 ./gradlew publishToMavenLocal :cli:installDist      # Windows: gradlew.bat ...
 # The CLI is now in cli/build/install/craftkit/bin. Add that folder to PATH.
@@ -116,7 +116,7 @@ cd craftkit
 Check the installation:
 
 ```sh
-craftkit --version     # CraftKit 0.4.1 (Minecraft 1.21.11)
+craftkit --version     # CraftKit 0.4.2 (Minecraft 1.21.11)
 craftkit doctor        # checks Java and the local Maven repository
 ```
 
@@ -149,7 +149,7 @@ pluginManagement {
 }
 plugins {
     // includes projects/<dir> automatically and sets up the repositories
-    id("io.github.kagemorikosame.craftkit.settings") version "0.4.1"
+    id("io.github.kagemorikosame.craftkit.settings") version "0.4.2"
 }
 ```
 
