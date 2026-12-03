@@ -26,7 +26,7 @@ if [ -d "$SRC/.git" ]; then
   git -C "$SRC" checkout --quiet "$VERSION"
 else
   echo "Downloading CraftKit $VERSION..."
-  git clone --quiet --branch "$VERSION" --depth 1 "$REPO" "$SRC"
+  git -c advice.detachedHead=false clone --quiet --branch "$VERSION" --depth 1 "$REPO" "$SRC"
 fi
 
 echo "Building and installing into ~/.m2 (first run downloads Gradle and dependencies)..."
