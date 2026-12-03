@@ -1,0 +1,58 @@
+[versions]
+craftkit = "0.4.0"
+kotlin = "2.4.21"
+coroutines = "1.11.0"
+serialization = "1.13.0"
+paper = "1.21.11-R0.1-SNAPSHOT"
+minecraft = "1.21.11"
+shadow = "9.6.1"
+runPaper = "3.1.0"
+spotless = "8.12.0"
+detekt = "2.0.0-alpha.7"
+spotbugs = "6.5.15"
+spotbugsTool = "4.10.5"
+ktlint = "1.8.0"
+googleJavaFormat = "1.35.0"
+checkstyle = "14.5.0"
+clikt = "5.2.1"
+junit = "6.1.3"
+mockbukkit = "4.116.3"
+hikari = "7.1.0"
+exposed = "1.6.1"
+h2 = "2.5.252"
+snakeyaml = "2.7"
+luckperms = "5.5"
+
+[libraries]
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
+kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+clikt = { module = "com.github.ajalt.clikt:clikt", version.ref = "clikt" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+mockbukkit = { module = "org.mockbukkit.mockbukkit:mockbukkit-v1.21", version.ref = "mockbukkit" }
+hikari = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
+exposed-core = { module = "org.jetbrains.exposed:exposed-core", version.ref = "exposed" }
+exposed-jdbc = { module = "org.jetbrains.exposed:exposed-jdbc", version.ref = "exposed" }
+h2 = { module = "com.h2database:h2", version.ref = "h2" }
+snakeyaml = { module = "org.yaml:snakeyaml", version.ref = "snakeyaml" }
+luckperms-api = { module = "net.luckperms:api", version.ref = "luckperms" }
+
+# Gradle plugins used as libraries (build-logic / gradle-plugin)
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-serialization-plugin = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
+kotlin-sam-with-receiver-plugin = { module = "org.jetbrains.kotlin:kotlin-sam-with-receiver", version.ref = "kotlin" }
+shadow-gradle-plugin = { module = "com.gradleup.shadow:shadow-gradle-plugin", version.ref = "shadow" }
+run-paper-gradle-plugin = { module = "xyz.jpenilla:run-task", version.ref = "runPaper" }
+spotless-gradle-plugin = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless" }
+detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
+spotbugs-gradle-plugin = { module = "com.github.spotbugs.snom:spotbugs-gradle-plugin", version.ref = "spotbugs" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+run-paper = { id = "xyz.jpenilla.run-paper", version.ref = "runPaper" }

@@ -1,0 +1,9 @@
+# CraftKit DevHost configuration
+# Watch plugins/CraftKit/modules and plugins/CraftKit/control for changes.
+watch: true
+# Wait this long after the last file change before reloading (Gradle writes several files).
+debounce-millis: 400
+# Persist module state to data/<id>/.craftkit-state.json on server stop and restore it on start.
+persist-state: true
+# Seconds to wait for running async tasks of a module when it stops.
+async-grace-seconds: 3

@@ -1,0 +1,15 @@
+id: shop
+name: Shop
+version: 1.0.0
+main: com.example.shop.ShopModule
+api-version: "1.21"
+description: GUI shop paying with the Economy module (module-to-module service + official extensions).
+dependencies:
+  optional: [LuckPerms]
+  modules:
+    required: [economy]
+development:
+  hot-reload: true
+  preserve-state: true
+build:
+  standalone: true

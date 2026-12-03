@@ -1,0 +1,12 @@
+# {{workspaceName}}
+
+Minecraft (Paper {{minecraftVersion}}) plugins built with [CraftKit](https://github.com/kagemorikosame/craftkit).
+
+| Command | What it does |
+| --- | --- |
+| `craftkit dev` / `./gradlew craftDev` | Start the dev server with hot reload |
+| `craftkit create <id>` | Add a module under `projects/` |
+| `craftkit reload <id>` / `./gradlew :projects:<id>:craftReload` | Force a reload |
+| `craftkit check` / `./gradlew craftCheckAll` | Lint + format check + tests |
+| `craftkit format` / `./gradlew craftFormatAll` | Auto-format |
+| `craftkit build` / `./gradlew craftBuildAll` | Standalone plugin JARs into `dist/` |

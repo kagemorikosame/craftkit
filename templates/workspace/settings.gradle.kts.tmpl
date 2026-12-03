@@ -1,0 +1,15 @@
+pluginManagement {
+    repositories {
+        // CraftKit is installed into the local Maven repository (see the CraftKit README).
+        mavenLocal()
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+plugins {
+    // Includes every projects/<dir> that has a craftkit.yml and configures repositories.
+    id("io.github.kagemorikosame.craftkit.settings") version "{{craftkitVersion}}"
+}
+
+rootProject.name = "{{workspaceName}}"

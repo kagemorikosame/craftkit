@@ -1,0 +1,10 @@
+title: "<dark_green>Shop"
+# VIP players (LuckPerms group or permission group.vip) get this discount.
+vip-discount: 0.1
+items:
+  - material: DIAMOND
+    price: 100.0
+  - material: GOLDEN_APPLE
+    price: 25.0
+  - material: ENDER_PEARL
+    price: 10.0

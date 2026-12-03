@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to this project are documented here. The format is based on
+[Keep a Changelog](https://keepachangelog.com/) and the project follows [Semantic Versioning](https://semver.org/)
+(public API: `craftkit.api`, `craftkit.sdk`, Gradle plugin DSL).
+
+## [0.4.0] - 2026-12-03
+
+First public release, covering roadmap v0.1 – v0.4.
+
+### Added
+- `api`: Java-compatible public API (`Module`, `ModuleContext`, events, commands, scheduler, services,
+  state, `ResourceScope`) and the extension SPI (`ExtensionFactory`).
+- `runtime`: shared lifecycle, resource tracking, command routing, service registries, JSON-only state store.
+- `sdk`: Kotlin DSL (`CraftModule`, `event`, `command`, `commandGroup`, `repeatTask`, coroutines, services,
+  state delegates, MiniMessage helpers).
+- `dev-host`: per-module class loaders, hot reload of changed JARs, dependent reloads, pre-validation and
+  rollback, state hand-over, leak tracking, `/craftkit` command, file watcher.
+- `standalone`: bootstrap plugin; distributable JARs with relocated runtime.
+- `gradle-plugin`: `craftkit`, `craftkit.workspace`, `craftkit.settings` plugins; `craftDev`, `craftBuild`,
+  quality gate (detekt, Spotless/ktlint, google-java-format, Checkstyle, SpotBugs, JUnit), `craftSmokeTest`.
+- `cli`: `craftkit new / create / dev / server / reload / list / lint / format / check / test / build / smoke / doctor`.
+- `testing`: `ModuleTestHarness` (MockBukkit) with simulated hot reloads.
+- Extensions: config (YAML + typed), gui, database (HikariCP), database-exposed, permissions (LuckPerms adapter).
+- Templates (Kotlin / Java modules, workspace with CI) and examples (Economy, Shop, HelloJava).
+- Documentation in English and Japanese.

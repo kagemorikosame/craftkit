@@ -1,0 +1,27 @@
+id: {{id}}
+name: {{name}}
+version: 1.0.0
+main: {{package}}.{{className}}
+api-version: "1.21"
+description: "{{name}} module"
+dependencies:
+  required: []        # Paper plugins that must be installed (plugin.yml depend)
+  optional: []        # Paper plugins used when present (softdepend)
+  modules: []         # other CraftKit modules in this workspace
+development:
+  hot-reload: true
+  preserve-state: true
+quality:
+  lint:
+    enabled: true
+    run-on-save: false
+    fail-on-build: true
+  format:
+    enabled: true
+    auto-format-on-save: false
+    check-on-build: true
+  test:
+    enabled: true
+    run-on-build: true
+build:
+  standalone: true

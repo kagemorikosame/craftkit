@@ -1,0 +1,10 @@
+greeting: "<green>Hello"
+max-homes: 5
+spawn:
+  world: world
+  x: 10.5
+  y: 64
+worlds:
+  - world
+  - world_nether
+unknown-key: ignored
