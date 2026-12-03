@@ -4,10 +4,10 @@
 # and copies the `craftkit` CLI to $CRAFTKIT_HOME/cli (default ~/.craftkit/cli).
 #
 #   curl -fsSL https://raw.githubusercontent.com/kagemorikosame/craftkit/main/scripts/install.sh | sh
-#   CRAFTKIT_VERSION=v0.4.2 sh install.sh
+#   CRAFTKIT_VERSION=v0.4.3 sh install.sh
 set -eu
 
-VERSION="${CRAFTKIT_VERSION:-v0.4.2}"
+VERSION="${CRAFTKIT_VERSION:-v0.4.3}"
 HOME_DIR="${CRAFTKIT_HOME:-$HOME/.craftkit}"
 REPO="${CRAFTKIT_REPO:-https://github.com/kagemorikosame/craftkit.git}"
 SRC="$HOME_DIR/src"

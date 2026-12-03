@@ -23,8 +23,8 @@ dependencies {
 kotlin {
     compilerOptions {
         // Stay compatible with the Kotlin runtime embedded in Gradle.
-        apiVersion.set(KotlinVersion.KOTLIN_2_0)
-        languageVersion.set(KotlinVersion.KOTLIN_2_0)
+        apiVersion.set(KotlinVersion.KOTLIN_2_2)
+        languageVersion.set(KotlinVersion.KOTLIN_2_2)
     }
 }
 

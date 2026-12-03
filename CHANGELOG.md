@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/) and the project follows [Semantic Versioning](https://semver.org/)
 (public API: `craftkit.api`, `craftkit.sdk`, Gradle plugin DSL).
 
+## [0.4.3] - 2026-12-03
+
+### Changed
+- Kotlin 2.5.0 (was 2.4.21). The Gradle plugins are compiled with language/API version 2.2, the minimum
+  Kotlin 2.5 supports, which stays compatible with the Kotlin runtime embedded in Gradle 9.
+- google-java-format 2.0.0 (was 1.35.0) for Java modules.
+
 ## [0.4.2] - 2026-12-03
 
 ### Changed
